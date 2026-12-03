@@ -182,16 +182,29 @@ uint16_t releaseValue(uint16_t p)
 
 void startEnvelope(uint32_t now)
 {
+  uint16_t attackADC = analogRead(PIN_PD0)
+                  + analogRead(PIN_PD1);
+                  //+ analogRead(PIN_PD2); // Input from backpin
+
+  uint16_t decayADC =
+      analogRead(PIN_PD3)
+      + analogRead(PIN_PD4);
+      //+ analogRead(PIN_PD5); // Input from backpin
+      
+  uint16_t volumeADC = analogRead(PIN_PF0)
+      + analogRead(PIN_PF1);
+      //+ analogRead(PIN_PD7); // Input from backpin
+      
   // Latch control settings for this note.
   attackMs = timeFromADC(
-      analogRead(PIN_PD0),
+      attackADC,
       MIN_ATTACK, MAX_ATTACK);
 
   decayMs = timeFromADC(
-      analogRead(PIN_PD3),
+      decayADC,
       MIN_DECAY, MAX_DECAY);
 
-  level = (analogRead(PIN_PD7) + analogRead(PIN_PF0)) >> 2;
+  level = volumeADC >> 2;
 
   shape =
       (!digitalRead(PIN_PA5) ? 1 : 0) |

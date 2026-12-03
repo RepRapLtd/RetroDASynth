@@ -317,17 +317,17 @@ void loop()
   // ---- Read analogue controls ----
 
   uint16_t pitchADC = analogRead(PIN_PD0)
-                  + analogRead(PIN_PD1)
-                  + analogRead(PIN_PD2);
+                  + analogRead(PIN_PD1);
+                  //+ analogRead(PIN_PD2); // Input from backpin
 
   uint16_t volumeADC =
       analogRead(PIN_PD3)
-      + analogRead(PIN_PD4)
-      + analogRead(PIN_PD5);
+      + analogRead(PIN_PD4);
+      //+ analogRead(PIN_PD5); // Input from backpin
       
-  uint16_t shapeADC = analogRead(PIN_PD7)
-      + analogRead(PIN_PF0)
+  uint16_t shapeADC = analogRead(PIN_PF0)
       + analogRead(PIN_PF1);
+      //+ analogRead(PIN_PD7); // Input from backpin
 
   // ---- Waveform selection ----
 
