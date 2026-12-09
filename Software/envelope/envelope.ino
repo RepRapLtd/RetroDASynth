@@ -204,7 +204,7 @@ void startEnvelope(uint32_t now)
       decayADC,
       MIN_DECAY, MAX_DECAY);
 
-  level = volumeADC >> 2;
+  level = min(volumeADC >> 2, 1023);
 
   shape =
       (!digitalRead(PIN_PA5) ? 1 : 0) |
@@ -324,16 +324,21 @@ void updateEnvelope(uint32_t now, bool gate)
 // ============================================================
 
 void setup()
-{
+{      
   pinMode(PIN_PA0, INPUT_PULLUP);
   pinMode(PIN_PA4, INPUT_PULLUP);
   pinMode(PIN_PA5, INPUT_PULLUP);
   pinMode(PIN_PA6, INPUT_PULLUP);
 
   pinMode(PIN_PD0, INPUT);
+  pinMode(PIN_PD1, INPUT);
+  pinMode(PIN_PD2, INPUT);
   pinMode(PIN_PD3, INPUT);
+  pinMode(PIN_PD4, INPUT);
+  pinMode(PIN_PD5, INPUT);
   pinMode(PIN_PD7, INPUT);
   pinMode(PIN_PF0, INPUT);
+  pinMode(PIN_PF1, INPUT);
 
   analogReadResolution(12);
   analogReference(VDD);
@@ -344,9 +349,14 @@ void setup()
     VREF_REFSEL_VDD_gc;
 
   (void)analogRead(PIN_PD0);
+  (void)analogRead(PIN_PD1);
+  (void)analogRead(PIN_PD2);
   (void)analogRead(PIN_PD3);
+  (void)analogRead(PIN_PD4);
+  (void)analogRead(PIN_PD5);
   (void)analogRead(PIN_PD7);
   (void)analogRead(PIN_PF0);
+  (void)analogRead(PIN_PF1);
 
   DACReference(VDD);
   analogWrite(PIN_PD6, 128);
