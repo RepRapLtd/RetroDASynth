@@ -51,7 +51,7 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_5555555f_5755555f)
+			(layerselection 0x00000000_00000000_55555555_575555ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -12159,8 +12159,8 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "RetroDASynth\n\nEnvelope+VCO+VCF PCB V2\n\nLicence: GPL\n\nSee:\nhttps://github.com/RepRapLtd/RetroDASynth"
-		(at 99.75 92.5 0)
+	(gr_text "RetroDASynth\n\nEnvelope+VCO+VCF PCB V2\n\nDesign: Adrian Bowyer\nLicence: GPL\nSee: https://github.com/RepRapLtd/RetroDASynth"
+		(at 100.75 93.5 0)
 		(layer "B.SilkS")
 		(uuid "61f483ed-65f0-44d5-acb2-7d06fd089778")
 		(effects

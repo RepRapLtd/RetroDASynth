@@ -307,8 +307,8 @@ void loop()
   static uint8_t oldWaveform = 255;
   static uint8_t oldShape = 255;
 
-  static bool pitchInitialised = false;
-  static uint32_t smoothPitchQ8 = 0;
+  //static bool pitchInitialised = false;
+  //static uint32_t smoothPitchQ8 = 0;
   static uint32_t smoothVolumeQ8 = 0;
 
   static bool wasLowNoise = false;
